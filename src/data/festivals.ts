@@ -43,6 +43,8 @@ export const festivals: Festival[] = [
 		when: 'Shrove Tuesday',
 		description:
 			'A pre-Lenten tradition in which neighbors gather for food, music, and the symbolic marking of one another with rice flour.',
+		image: '/images/guling-guling-illustration.svg',
+		imageAlt: 'Original illustration inspired by Guling-Guling rice-flour marking traditions',
 	},
 	{
 		slug: 'tan-ok-festival',
@@ -51,6 +53,8 @@ export const festivals: Festival[] = [
 		when: 'February',
 		description:
 			'A provincial gathering of town contingents sharing Ilocano history, local stories, and traditional performance.',
+		image: '/images/tan-ok-illustration.svg',
+		imageAlt: 'Original illustration inspired by Ilocano festival dance and performance',
 	},
 	{
 		slug: 'batac-empanada-festival',
@@ -59,5 +63,7 @@ export const festivals: Festival[] = [
 		when: 'June',
 		description:
 			'A lively tribute to Batac’s signature orange empanada and the food traditions that bring its community together.',
+		image: '/images/empanada-festival-illustration.svg',
+		imageAlt: 'Original illustration of Batac-style empanada with local leaves and spices',
 	},
 ];

@@ -12,16 +12,6 @@ const { festival } = Astro.props;
 	{festival.image ? (
 		<figure class="festival-visual">
 			<img src={festival.image} alt={festival.imageAlt ?? festival.name} width="1200" height="800" loading="lazy" decoding="async" />
-			{festival.photoCredit && festival.photoSource && festival.photoLicense && festival.photoLicenseUrl && (
-				<figcaption>
-					<a href={festival.photoSource} target="_blank" rel="noopener noreferrer">
-						Photo: {festival.photoCredit}
-					</a>
-					<a href={festival.photoLicenseUrl} target="_blank" rel="noopener noreferrer">
-						{festival.photoLicense}
-					</a>
-				</figcaption>
-			)}
 		</figure>
 	) : (
 		<div class="festival-art" aria-hidden="true">
@@ -80,26 +70,6 @@ const { festival } = Astro.props;
 
 	.festival-card:hover .festival-visual img {
 		transform: scale(1.035);
-	}
-
-	.festival-visual figcaption {
-		position: absolute;
-		z-index: 1;
-		right: 12px;
-		bottom: 11px;
-		left: 12px;
-		display: flex;
-		justify-content: space-between;
-		gap: 8px;
-		color: #fff5e3;
-		font-size: 8px;
-	}
-
-	.festival-visual figcaption a {
-		color: inherit;
-		text-decoration: underline;
-		text-decoration-color: rgb(255 245 227 / 58%);
-		text-underline-offset: 2px;
 	}
 
 	.festival-art {

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+	<title id="title">Guling-Guling inspired illustration</title>
+	<desc id="desc">A festive illustration of rice flour marks, rice stalks, and a shared bowl.</desc>
+	<defs>
+		<linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+			<stop stop-color="#592b24"/>
+			<stop offset="1" stop-color="#a34e32"/>
+		</linearGradient>
+		<radialGradient id="sun">
+			<stop stop-color="#f6d78e"/>
+			<stop offset="1" stop-color="#d99648"/>
+		</radialGradient>
+	</defs>
+	<rect width="1200" height="800" fill="url(#background)"/>
+	<circle cx="880" cy="300" r="205" fill="url(#sun)" opacity=".92"/>
+	<path d="M0 595 190 420l172 140 178-205 205 210 184-145 271 224v156H0Z" fill="#42241e" opacity=".58"/>
+	<path d="M0 680c190-45 365-40 540 4s388 33 660-21v137H0Z" fill="#321d19" opacity=".7"/>
+	<g fill="none" stroke="#fff0d6" stroke-linecap="round">
+		<path d="M165 270c-44 42-45 109 1 152 47 44 114 44 157-1" stroke-width="15"/>
+		<path d="M220 288c-22 24-23 63 2 86 25 24 61 24 84 0" stroke-width="11"/>
+		<path d="M744 170c52 36 83 92 85 156" stroke-width="12" opacity=".86"/>
+		<path d="M1005 466c-42 26-93 37-142 30" stroke-width="12" opacity=".86"/>
+		<path d="M480 360c-20 20-20 51 1 71 20 20 51 20 71 0" stroke-width="10" opacity=".75"/>
+	</g>
+	<g fill="#f3d9aa">
+		<ellipse cx="153" cy="495" rx="8" ry="15" transform="rotate(-32 153 495)"/>
+		<ellipse cx="187" cy="531" rx="8" ry="15" transform="rotate(22 187 531)"/>
+		<ellipse cx="1052" cy="238" rx="8" ry="15" transform="rotate(36 1052 238)"/>
+		<ellipse cx="1030" cy="284" rx="8" ry="15" transform="rotate(-20 1030 284)"/>
+		<ellipse cx="683" cy="501" rx="8" ry="15" transform="rotate(48 683 501)"/>
+	</g>
+	<g fill="none" stroke="#e6c27e" stroke-linecap="round" stroke-width="8">
+		<path d="M100 735c22-110 54-193 105-264m-38 169-45-49m73-32-37-44"/>
+		<path d="M1080 735c-19-110-49-193-99-264m34 169 44-49m-72-32 37-44"/>
+	</g>
+</svg>

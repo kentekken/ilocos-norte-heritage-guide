@@ -5,6 +5,31 @@ import PageHeader from '../../components/PageHeader.astro';
 import Section from '../../components/Section.astro';
 import { festivals, festivalHero } from '../../data/festivals';
 import { festivalEtiquette } from '../../data/visitor';
+
+const festivalPhotoCredits = [
+	{
+		title: 'Pamulinawen Festival page banner',
+		credit: festivalHero.photoCredit,
+		source: festivalHero.photoSource,
+		license: festivalHero.photoLicense,
+		licenseUrl: festivalHero.photoLicenseUrl,
+	},
+	...festivals
+		.filter(
+			(festival) =>
+				festival.photoCredit &&
+				festival.photoSource &&
+				festival.photoLicense &&
+				festival.photoLicenseUrl,
+		)
+		.map((festival) => ({
+			title: festival.name,
+			credit: festival.photoCredit!,
+			source: festival.photoSource!,
+			license: festival.photoLicense!,
+			licenseUrl: festival.photoLicenseUrl!,
+		})),
+];
 ---
 
 <BaseLayout
@@ -20,12 +45,25 @@ import { festivalEtiquette } from '../../data/visitor';
 		photoSource={festivalHero.photoSource}
 		photoLicense={festivalHero.photoLicense}
 		photoLicenseUrl={festivalHero.photoLicenseUrl}
+		showPhotoCredit={false}
 	/>
 	<main id="main-content">
 		<Section number="02" eyebrow="CELEBRATE THE NORTH" title="Traditions that bring us together.">
 			<div class="festival-grid">
 				{festivals.map((festival) => <FestivalCard festival={festival} />)}
 			</div>
+			<details class="photo-credits">
+				<summary>Photo credits and licenses</summary>
+				<ul>
+					{festivalPhotoCredits.map((credit) => (
+						<li>
+							<span><strong>{credit.title}</strong> — {credit.credit}</span>
+							<a href={credit.source} target="_blank" rel="noopener noreferrer">Source</a>
+							<a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">{credit.license}</a>
+						</li>
+					))}
+				</ul>
+			</details>
 		</Section>
 		<Section
 			number="03"
@@ -54,6 +92,44 @@ import { festivalEtiquette } from '../../data/visitor';
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
+	}
+
+	.photo-credits {
+		margin-top: 24px;
+		border-top: 1px solid var(--page-line);
+		padding-top: 14px;
+		color: var(--page-muted);
+		font-size: 11px;
+	}
+
+	.photo-credits summary {
+		width: fit-content;
+		color: var(--page-text);
+		font-weight: 700;
+		cursor: pointer;
+		text-underline-offset: 3px;
+	}
+
+	.photo-credits ul {
+		display: grid;
+		gap: 10px;
+		margin: 14px 0 0;
+		padding-left: 18px;
+	}
+
+	.photo-credits li {
+		padding-left: 2px;
+		line-height: 1.6;
+	}
+
+	.photo-credits a {
+		margin-left: 10px;
+		color: var(--page-sienna);
+		text-underline-offset: 2px;
+	}
+
+	:global(html[data-theme='dark']) .photo-credits a {
+		color: var(--page-gold);
 	}
 
 	.schedule-note {

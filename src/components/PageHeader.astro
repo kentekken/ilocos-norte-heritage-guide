@@ -9,6 +9,7 @@ interface Props {
 	photoSource: string;
 	photoLicense: string;
 	photoLicenseUrl: string;
+	showPhotoCredit?: boolean;
 }
 
 const {
@@ -21,16 +22,19 @@ const {
 	photoSource,
 	photoLicense,
 	photoLicenseUrl,
+	showPhotoCredit = true,
 } = Astro.props;
 ---
 
 <header class="page-header">
 	<figure class="header-visual">
 		<img src={image} alt={imageAlt} width="1200" height="800" fetchpriority="high" />
-		<figcaption>
-			<a href={photoSource} target="_blank" rel="noopener noreferrer">Photo: {photoCredit}</a>
-			<a href={photoLicenseUrl} target="_blank" rel="noopener noreferrer">{photoLicense}</a>
-		</figcaption>
+		{showPhotoCredit && (
+			<figcaption>
+				<a href={photoSource} target="_blank" rel="noopener noreferrer">Photo: {photoCredit}</a>
+				<a href={photoLicenseUrl} target="_blank" rel="noopener noreferrer">{photoLicense}</a>
+			</figcaption>
+		)}
 	</figure>
 	<div class="header-copy">
 		<p class="kicker">{kicker}</p>

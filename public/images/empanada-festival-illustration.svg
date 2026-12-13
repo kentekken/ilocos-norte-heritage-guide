@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+	<title id="title">Batac empanada inspired illustration</title>
+	<desc id="desc">An original illustration of a golden orange empanada on a serving plate with local leaves.</desc>
+	<defs>
+		<linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+			<stop stop-color="#b84e2a"/>
+			<stop offset="1" stop-color="#e6a84d"/>
+		</linearGradient>
+		<linearGradient id="pastry" x1="0" y1="0" x2=".8" y2="1">
+			<stop stop-color="#ffd783"/>
+			<stop offset="1" stop-color="#e98732"/>
+		</linearGradient>
+	</defs>
+	<rect width="1200" height="800" fill="url(#background)"/>
+	<circle cx="600" cy="400" r="294" fill="#f4d28d" opacity=".2"/>
+	<ellipse cx="600" cy="495" rx="385" ry="164" fill="#573127" opacity=".38"/>
+	<ellipse cx="600" cy="465" rx="382" ry="157" fill="#f4e3bf"/>
+	<ellipse cx="600" cy="466" rx="326" ry="113" fill="#d4b28a"/>
+	<path d="M324 441c18-148 138-262 276-262s258 114 276 262c-61 83-164 133-276 133s-215-50-276-133Z" fill="url(#pastry)" stroke="#a74d27" stroke-width="12"/>
+	<path d="M327 438c78 70 171 105 273 105s195-35 273-105" fill="none" stroke="#a94e28" stroke-width="12" stroke-linecap="round" stroke-dasharray="4 20"/>
+	<path d="M464 363c36-46 88-73 137-73m-128 113c40-43 87-64 132-64m-120 104c44-35 84-52 122-52" fill="none" stroke="#fff0c7" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+	<g fill="#365841">
+		<path d="M202 417c-75-74-117-153-108-224 67 22 130 82 169 170-2-88 20-161 69-206 36 71 43 159 14 249Z"/>
+		<path d="M998 417c75-74 117-153 108-224-67 22-130 82-169 170 2-88-20-161-69-206-36 71-43 159-14 249Z"/>
+	</g>
+	<g fill="none" stroke="#e0c779" stroke-width="7" opacity=".9">
+		<path d="M110 220c42 38 79 82 112 136m868-136c-42 38-79 82-112 136"/>
+		<path d="M250 674h700"/>
+	</g>
+	<g fill="#fff0c7">
+		<circle cx="280" cy="170" r="9"/>
+		<circle cx="920" cy="170" r="9"/>
+		<circle cx="600" cy="130" r="10"/>
+		<circle cx="385" cy="120" r="6"/>
+		<circle cx="815" cy="120" r="6"/>
+	</g>
+</svg>
