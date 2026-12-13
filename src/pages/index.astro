@@ -1,11 +1,1164 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const highlights = [
+	{
+		number: '01',
+		type: 'UNESCO WORLD HERITAGE',
+		name: 'Paoay Church',
+		description:
+			'An enduring landmark of Earthquake Baroque architecture, its massive buttresses tell a story built to last.',
+		href: '/landmarks/paoay-church/',
+		art: 'church',
+	},
+	{
+		number: '02',
+		type: 'COASTAL LANDMARK',
+		name: 'Cape Bojeador Lighthouse',
+		description:
+			'Stand above the Babuyan Channel at this 19th-century lighthouse in the windswept town of Burgos.',
+		href: '/landmarks/cape-bojeador-lighthouse/',
+		art: 'lighthouse',
+	},
+	{
+		number: '03',
+		type: 'A CELEBRATION OF ILOCANO CULTURE',
+		name: 'Pamulinawen Festival',
+		description:
+			'The province comes alive in February with music, dance, and a joyful tribute to its beloved Ilocano song.',
+		href: '/festivals/pamulinawen/',
+		art: 'festival',
+	},
+];
 ---
 
 <Layout>
-	<Welcome />
+	<div class="site-shell">
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="Ilocos Norte, home">
+				<span class="brand-mark" aria-hidden="true">I</span>
+				<span>ILOCOS NORTE<span class="brand-sub">HERITAGE GUIDE</span></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a href="#overview">The province</a>
+				<a href="#highlights">Highlights</a>
+				<a class="nav-cta" href="#explore">Explore the guide <span aria-hidden="true">↗</span></a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="hero-copy">
+					<p class="eyebrow"><span class="eyebrow-line"></span> NORTHERN LUZON · PHILIPPINES</p>
+					<h1 id="hero-title">Ilocos<br />Norte<span class="title-period">.</span></h1>
+					<p class="hero-tagline">Where the land remembers, and every road tells a story.</p>
+					<a class="button button-light" href="#highlights">
+						Discover the province <span class="button-arrow" aria-hidden="true">↓</span>
+					</a>
+					<p class="hero-note">18°11' N &nbsp; 120°35' E</p>
+				</div>
+
+				<div class="hero-art" role="img" aria-label="Illustration of a historic Ilocano church beneath the northern sun">
+					<div class="sun"></div>
+					<div class="art-caption"><span>01 / 03</span><span>ROOTED IN TIME</span></div>
+					<svg class="church-art" viewBox="0 0 640 610" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<path d="M92 510h480v100H92z" fill="#BC7953" />
+						<path d="M124 470h416v40H124z" fill="#D6A073" />
+						<path d="M188 284h276v186H188z" fill="#E5BD8D" />
+						<path d="M215 260h222v24H215z" fill="#BD7954" />
+						<path d="M248 222h156v38H248z" fill="#D7A174" />
+						<path d="M276 181h100v41H276z" fill="#E5BD8D" />
+						<path d="M297 108h58v73h-58z" fill="#D6A073" />
+						<path d="M287 108h78l-39-45-39 45Z" fill="#BD7954" />
+						<path d="M306 83V51h40v32M320 58V31h12v27" stroke="#E8C695" stroke-width="5" />
+						<path d="M252 470V352c0-23 18-41 41-41s41 18 41 41v118h-82Z" fill="#775343" />
+						<path d="M349 470V352c0-23 18-41 41-41s41 18 41 41v118h-82Z" fill="#775343" />
+						<path d="M286 470v-64c0-17 13-30 30-30s30 13 30 30v64h-60Z" fill="#775343" />
+						<path d="M221 286h210M207 298h236" stroke="#F0D8B3" stroke-width="5" />
+						<path d="M96 510h478" stroke="#8E573D" stroke-width="5" />
+						<path d="M136 484h392M174 470v40M498 470v40" stroke="#B47752" stroke-width="3" />
+						<path d="M0 568c64-25 100-23 155 0 40 17 75 17 118 0 51-20 95-21 143 0 49 22 96 23 145 0 30-14 54-18 79-14v56H0v-42Z" fill="#435C47" />
+						<path d="M0 588c53-20 97-17 147 1 43 15 81 14 122-1 48-18 91-19 139 0 52 21 102 20 154-1 28-12 53-14 78-8v31H0v-22Z" fill="#31493B" />
+						<path d="M72 497c-24-48-21-84-5-124 27 44 31 79 5 124ZM98 501c-5-57 9-91 45-122-1 54-14 88-45 122ZM553 496c-23-45-20-79-5-117 26 41 30 74 5 117ZM526 499c-5-53 9-85 42-114 0 50-13 82-42 114Z" fill="#6C8056" />
+					</svg>
+					<div class="art-vertical">A PLACE WITH A PAST</div>
+				</div>
+				<div class="hero-bottom">
+					<span>THE NORTHERN EDGE OF THE PHILIPPINES</span>
+					<a href="#overview">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+				</div>
+			</section>
+
+			<section class="overview section-wrap" id="overview" aria-labelledby="overview-title">
+				<div class="section-label"><span>01</span> A SENSE OF PLACE</div>
+				<div class="overview-content">
+					<h2 id="overview-title">A province shaped<br />by <em>wind and time.</em></h2>
+					<div class="overview-copy">
+						<p class="lead">
+							On Luzon’s northwestern coast, Ilocos Norte is a place of striking contrasts: old stone
+							churches, wide-open dunes, and a shoreline shaped by the sea.
+						</p>
+						<p>
+							Here, Ilocano traditions live on in the language, the food, and the stories passed from
+							one generation to the next. Come for the landmarks; stay for the feeling of a place
+							that knows exactly who it is.
+						</p>
+						<a class="text-link" href="/culture/">Get to know Ilocano culture <span aria-hidden="true">↗</span></a>
+					</div>
+				</div>
+				<div class="overview-facts" aria-label="Ilocos Norte at a glance">
+					<div><strong>21</strong><span>municipalities<br />and 2 cities</span></div>
+					<div><strong>1818</strong><span>year the province<br />was established</span></div>
+					<div><strong>IN</strong><span>Ilocano heart,<br />northern soul</span></div>
+				</div>
+			</section>
+
+			<section class="highlights" id="highlights" aria-labelledby="highlights-title">
+				<div class="section-wrap">
+					<div class="highlights-heading">
+						<div>
+							<div class="section-label section-label-light"><span>02</span> START YOUR JOURNEY</div>
+							<h2 id="highlights-title">A few reasons<br />to <em>stay awhile.</em></h2>
+						</div>
+						<p>From centuries-old stone to celebrations in the streets, begin with the places and traditions that make this province unforgettable.</p>
+					</div>
+					<div class="highlight-grid">
+						{highlights.map((item) => (
+							<a class="highlight-card" href={item.href}>
+								<div class:list={['card-art', `card-art-${item.art}`]} aria-hidden="true">
+									<span class="card-number">{item.number}</span>
+									{item.art === 'church' && <span class="art-church"><i></i><i></i><i></i></span>}
+									{item.art === 'lighthouse' && <span class="art-lighthouse"><i></i><i></i></span>}
+									{item.art === 'festival' && <span class="art-sunburst">✳</span>}
+									<span class="card-art-caption">ILOCOS NORTE, PH</span>
+								</div>
+								<div class="card-copy">
+									<p class="card-type">{item.type}</p>
+									<div class="card-title-row">
+										<h3>{item.name}</h3>
+										<span class="card-arrow" aria-hidden="true">↗</span>
+									</div>
+									<p class="card-description">{item.description}</p>
+								</div>
+							</a>
+						))}
+					</div>
+					<a class="all-highlights" href="/landmarks/">
+						Explore all landmarks <span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="explore section-wrap" id="explore" aria-labelledby="explore-title">
+				<div class="section-label"><span>03</span> KEEP WANDERING</div>
+				<div class="explore-inner">
+					<div>
+						<p class="eyebrow explore-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+						<h2 id="explore-title">There’s more<br />to <em>the North.</em></h2>
+					</div>
+					<div class="explore-copy">
+						<p>Follow the road a little further. Find the places, flavors, and celebrations that make Ilocos Norte your own.</p>
+						<a class="button button-dark" href="/landmarks/">
+							Explore the full guide <span class="button-arrow" aria-hidden="true">↗</span>
+						</a>
+					</div>
+					<div class="explore-links" aria-label="Explore guide sections">
+						<a href="/landmarks/"><span>01</span> Landmarks <b aria-hidden="true">↗</b></a>
+						<a href="/festivals/"><span>02</span> Festivals & traditions <b aria-hidden="true">↗</b></a>
+						<a href="/culture/"><span>03</span> Culture & heritage <b aria-hidden="true">↗</b></a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<a class="brand footer-brand" href="/" aria-label="Ilocos Norte, home">
+				<span class="brand-mark" aria-hidden="true">I</span>
+				<span>ILOCOS NORTE<span class="brand-sub">HERITAGE GUIDE</span></span>
+			</a>
+			<p>Made for the curious. Rooted in the North.</p>
+			<a href="#hero-title">BACK TO TOP ↑</a>
+		</footer>
+	</div>
 </Layout>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+		background: #f3efe6;
+	}
+
+	:global(body) {
+		margin: 0;
+		color: #24352e;
+		font-family: Arial, Helvetica, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:global(a) {
+		color: inherit;
+	}
+
+	.site-shell {
+		overflow: hidden;
+		background: #f3efe6;
+	}
+
+	.site-header {
+		position: absolute;
+		z-index: 3;
+		top: 0;
+		left: 0;
+		display: flex;
+		width: 100%;
+		height: 90px;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 7.2%;
+		color: #f6f1e7;
+		border-bottom: 1px solid rgb(255 255 255 / 15%);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-decoration: none;
+	}
+
+	.brand-mark {
+		display: grid;
+		width: 34px;
+		height: 34px;
+		place-items: center;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+		font-family: Georgia, serif;
+		font-size: 19px;
+		font-weight: 400;
+	}
+
+	.brand-sub {
+		display: block;
+		margin-top: 5px;
+		font-size: 8px;
+		font-weight: 400;
+		letter-spacing: 0.22em;
+		opacity: 0.68;
+	}
+
+	.site-header nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(20px, 3.2vw, 48px);
+		font-size: 11px;
+		letter-spacing: 0.04em;
+	}
+
+	.site-header nav a {
+		text-decoration: none;
+		transition: opacity 180ms ease;
+	}
+
+	.site-header nav a:hover {
+		opacity: 0.7;
+	}
+
+	.site-header nav .nav-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 18px;
+		padding: 12px 16px;
+		border: 1px solid rgb(255 255 255 / 38%);
+	}
+
+	.hero {
+		position: relative;
+		display: grid;
+		min-height: min(760px, 100svh);
+		grid-template-columns: 49% 51%;
+		align-items: center;
+		padding: 120px 7.2% 92px;
+		overflow: hidden;
+		background: #263d33;
+		color: #f5efe4;
+	}
+
+	.hero::before {
+		position: absolute;
+		inset: 0;
+		background:
+			radial-gradient(ellipse at 76% 38%, rgb(181 139 91 / 12%), transparent 42%),
+			linear-gradient(110deg, transparent 40%, rgb(12 28 23 / 18%));
+		content: '';
+		pointer-events: none;
+	}
+
+	.hero-copy {
+		position: relative;
+		z-index: 1;
+		padding-top: 16px;
+	}
+
+	.eyebrow,
+	.section-label {
+		margin: 0;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+	}
+
+	.eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: #d7bc91;
+	}
+
+	.eyebrow-line {
+		width: 30px;
+		height: 1px;
+		background: currentColor;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1,
+	h2 {
+		font-family: Georgia, 'Times New Roman', serif;
+		font-weight: 400;
+	}
+
+	h1 {
+		margin: 32px 0 18px -7px;
+		font-size: clamp(78px, 10.7vw, 152px);
+		letter-spacing: -0.075em;
+		line-height: 0.79;
+	}
+
+	.title-period {
+		color: #d4a579;
+	}
+
+	.hero-tagline {
+		max-width: 330px;
+		margin: 32px 0 28px;
+		color: #e4d9c8;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(17px, 1.65vw, 22px);
+		line-height: 1.5;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 35px;
+		min-height: 48px;
+		padding: 0 17px;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-decoration: none;
+		transition: transform 180ms ease, background 180ms ease;
+	}
+
+	.button:hover {
+		transform: translateY(-2px);
+	}
+
+	.button-light {
+		background: #e5c7a2;
+		color: #263d33;
+	}
+
+	.button-arrow {
+		font-size: 15px;
+		font-weight: 400;
+	}
+
+	.hero-note {
+		margin: 50px 0 0;
+		color: rgb(245 239 228 / 48%);
+		font-size: 9px;
+		letter-spacing: 0.14em;
+	}
+
+	.hero-art {
+		position: relative;
+		width: 100%;
+		max-width: 620px;
+		aspect-ratio: 1 / 0.94;
+		justify-self: end;
+		margin-top: 34px;
+		background: linear-gradient(160deg, rgb(220 184 137 / 10%), transparent 55%);
+	}
+
+	.hero-art::before {
+		position: absolute;
+		inset: 7% 4% 5%;
+		border: 1px solid rgb(232 206 166 / 22%);
+		border-radius: 50% 50% 0 0;
+		content: '';
+	}
+
+	.sun {
+		position: absolute;
+		top: 11%;
+		right: 15%;
+		width: 22%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #d4a579;
+		box-shadow: 0 0 65px rgb(212 165 121 / 19%);
+	}
+
+	.church-art {
+		position: absolute;
+		z-index: 1;
+		right: 1%;
+		bottom: 2%;
+		width: 96%;
+		height: 91%;
+	}
+
+	.art-caption {
+		position: absolute;
+		z-index: 2;
+		top: 8%;
+		left: 2%;
+		display: flex;
+		width: 96%;
+		justify-content: space-between;
+		color: #d5bd9b;
+		font-size: 8px;
+		letter-spacing: 0.17em;
+	}
+
+	.art-vertical {
+		position: absolute;
+		top: 37%;
+		right: -2%;
+		color: rgb(238 220 191 / 55%);
+		font-size: 8px;
+		letter-spacing: 0.22em;
+		transform: rotate(90deg) translateX(50%);
+		transform-origin: right;
+	}
+
+	.hero-bottom {
+		position: absolute;
+		right: 7.2%;
+		bottom: 30px;
+		left: 7.2%;
+		display: flex;
+		justify-content: space-between;
+		color: rgb(245 239 228 / 54%);
+		font-size: 8px;
+		letter-spacing: 0.16em;
+	}
+
+	.hero-bottom a {
+		color: #f5efe4;
+		text-decoration: none;
+	}
+
+	.hero-bottom a span {
+		padding-left: 12px;
+		font-size: 13px;
+	}
+
+	.section-wrap {
+		width: min(1100px, 85.6%);
+		margin-inline: auto;
+	}
+
+	.overview {
+		padding-top: 112px;
+		padding-bottom: 105px;
+	}
+
+	.section-label {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: #7e705e;
+	}
+
+	.section-label span {
+		color: #b37b57;
+		font-family: Georgia, serif;
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.overview-content {
+		display: grid;
+		grid-template-columns: 1fr 0.7fr;
+		gap: 9%;
+		align-items: start;
+		margin-top: 34px;
+	}
+
+	.overview h2,
+	.highlights h2,
+	.explore h2 {
+		margin-bottom: 0;
+		font-size: clamp(42px, 5.5vw, 70px);
+		letter-spacing: -0.055em;
+		line-height: 1.02;
+	}
+
+	.overview h2 em,
+	.highlights h2 em,
+	.explore h2 em {
+		color: #ae7652;
+		font-weight: 400;
+	}
+
+	.overview-copy {
+		padding-top: 8px;
+	}
+
+	.overview-copy p {
+		color: #69675e;
+		font-size: 13px;
+		line-height: 1.85;
+	}
+
+	.overview-copy .lead {
+		margin-bottom: 16px;
+		color: #34443b;
+		font-family: Georgia, serif;
+		font-size: 17px;
+		line-height: 1.6;
+	}
+
+	.text-link {
+		display: inline-flex;
+		gap: 25px;
+		align-items: center;
+		margin-top: 9px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #af7955;
+		color: #34443b;
+		font-size: 10px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.overview-facts {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		margin-top: 76px;
+		border-top: 1px solid #d6cec0;
+		padding-top: 22px;
+	}
+
+	.overview-facts div {
+		display: flex;
+		align-items: center;
+		gap: 13px;
+	}
+
+	.overview-facts strong {
+		color: #ad7653;
+		font-family: Georgia, serif;
+		font-size: 31px;
+		font-weight: 400;
+		letter-spacing: -0.04em;
+	}
+
+	.overview-facts span {
+		color: #777166;
+		font-size: 9px;
+		line-height: 1.5;
+	}
+
+	.highlights {
+		padding: 98px 0 94px;
+		background: #253b32;
+		color: #f4eee3;
+	}
+
+	.highlights-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 50px;
+		margin-bottom: 46px;
+	}
+
+	.section-label-light {
+		margin-bottom: 24px;
+		color: #c8b698;
+	}
+
+	.highlights h2 em {
+		color: #d6a77c;
+	}
+
+	.highlights-heading > p {
+		max-width: 320px;
+		margin: 0 0 5px;
+		color: #c4c6b8;
+		font-size: 12px;
+		line-height: 1.8;
+	}
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.highlight-card {
+		display: block;
+		background: #f3efe6;
+		color: #263d33;
+		text-decoration: none;
+		transition: transform 180ms ease;
+	}
+
+	.highlight-card:hover {
+		transform: translateY(-5px);
+	}
+
+	.card-art {
+		position: relative;
+		display: grid;
+		height: 215px;
+		place-items: center;
+		overflow: hidden;
+	}
+
+	.card-art-church {
+		background:
+			radial-gradient(circle at 72% 24%, #e8c795 0 11%, transparent 11.3%),
+			linear-gradient(160deg, #667866 0 46%, #8c765b 46% 65%, #baa07c 65%);
+	}
+
+	.card-art-lighthouse {
+		background:
+			radial-gradient(ellipse at 32% 28%, rgb(246 221 177 / 70%), transparent 38%),
+			linear-gradient(165deg, #879894 0 50%, #496a69 50% 67%, #c1a17b 67%);
+	}
+
+	.card-art-festival {
+		background:
+			radial-gradient(circle at 50% 48%, #d2a276 0 13%, transparent 13.5%),
+			radial-gradient(circle at 50% 48%, transparent 0 28%, rgb(228 194 147 / 60%) 28.5% 29%, transparent 29.5%),
+			linear-gradient(145deg, #a96446, #d19b6b 60%, #e1c49b);
+	}
+
+	.card-number,
+	.card-art-caption {
+		position: absolute;
+		z-index: 2;
+		color: #fff8ec;
+		font-size: 8px;
+		letter-spacing: 0.16em;
+	}
+
+	.card-number {
+		top: 16px;
+		left: 17px;
+	}
+
+	.card-art-caption {
+		right: 16px;
+		bottom: 15px;
+		font-size: 7px;
+	}
+
+	.art-church {
+		position: relative;
+		display: flex;
+		width: 58%;
+		height: 54%;
+		align-items: end;
+		justify-content: center;
+		gap: 5%;
+		padding: 0 8% 0;
+		border-top: 6px solid #dec39e;
+		background: #c58f66;
+		box-shadow: 0 13px 22px rgb(35 43 34 / 20%);
+	}
+
+	.art-church::before {
+		position: absolute;
+		top: -26px;
+		left: 33%;
+		width: 34%;
+		height: 20px;
+		background: #d7af83;
+		content: '';
+	}
+
+	.art-church::after {
+		position: absolute;
+		top: -58px;
+		left: 43%;
+		width: 14%;
+		height: 32px;
+		background: #c58f66;
+		content: '';
+	}
+
+	.art-church i {
+		width: 22%;
+		height: 52%;
+		border-radius: 50% 50% 0 0;
+		background: #6b5b4b;
+	}
+
+	.art-lighthouse {
+		position: relative;
+		width: 23%;
+		height: 60%;
+		background: #e6d2b1;
+		clip-path: polygon(20% 20%, 80% 20%, 100% 100%, 0 100%);
+	}
+
+	.art-lighthouse::before {
+		position: absolute;
+		top: 0;
+		left: -5%;
+		width: 110%;
+		height: 20%;
+		background: #a95f47;
+		content: '';
+	}
+
+	.art-lighthouse i {
+		position: absolute;
+		top: 34%;
+		left: 42%;
+		width: 17%;
+		height: 14%;
+		background: #8d5a45;
+	}
+
+	.art-lighthouse i + i {
+		top: 65%;
+	}
+
+	.art-sunburst {
+		color: #f4dfb8;
+		font-family: Georgia, serif;
+		font-size: 88px;
+		line-height: 1;
+	}
+
+	.card-copy {
+		min-height: 190px;
+		padding: 22px 21px 24px;
+	}
+
+	.card-type {
+		margin-bottom: 13px;
+		color: #9c7155;
+		font-size: 7px;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+	}
+
+	.card-title-row {
+		display: flex;
+		align-items: start;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	.card-title-row h3 {
+		margin-bottom: 10px;
+		font-family: Georgia, serif;
+		font-size: 22px;
+		font-weight: 400;
+		letter-spacing: -0.03em;
+	}
+
+	.card-arrow {
+		color: #a56e4d;
+		font-size: 16px;
+		transition: transform 180ms ease;
+	}
+
+	.highlight-card:hover .card-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	.card-description {
+		margin-bottom: 0;
+		color: #6f6b61;
+		font-size: 10px;
+		line-height: 1.7;
+	}
+
+	.all-highlights {
+		display: flex;
+		width: fit-content;
+		gap: 28px;
+		align-items: center;
+		margin: 28px 0 0 auto;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #bc9c78;
+		color: #f4eee3;
+		font-size: 10px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.explore {
+		padding-top: 100px;
+		padding-bottom: 96px;
+	}
+
+	.explore-inner {
+		display: grid;
+		grid-template-columns: 1fr 0.78fr;
+		column-gap: 12%;
+		margin-top: 32px;
+	}
+
+	.explore-eyebrow {
+		margin-bottom: 22px;
+		color: #a0785b;
+	}
+
+	.explore-copy {
+		padding-top: 28px;
+	}
+
+	.explore-copy p {
+		max-width: 330px;
+		margin-bottom: 23px;
+		color: #69675e;
+		font-size: 12px;
+		line-height: 1.8;
+	}
+
+	.button-dark {
+		background: #293f35;
+		color: #f6f0e5;
+	}
+
+	.button-dark:hover {
+		background: #3a5548;
+	}
+
+	.explore-links {
+		grid-column: 1 / -1;
+		margin-top: 59px;
+		border-top: 1px solid #d6cec0;
+	}
+
+	.explore-links a {
+		display: grid;
+		grid-template-columns: 45px 1fr 20px;
+		align-items: center;
+		min-height: 54px;
+		border-bottom: 1px solid #d6cec0;
+		font-family: Georgia, serif;
+		font-size: 17px;
+		text-decoration: none;
+		transition: padding 180ms ease, color 180ms ease;
+	}
+
+	.explore-links a:hover {
+		padding-inline: 8px;
+		color: #a56e4d;
+	}
+
+	.explore-links span {
+		color: #a0785b;
+		font-family: Arial, sans-serif;
+		font-size: 8px;
+		letter-spacing: 0.1em;
+	}
+
+	.explore-links b {
+		font-family: Arial, sans-serif;
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.site-footer {
+		display: flex;
+		min-height: 95px;
+		align-items: center;
+		justify-content: space-between;
+		padding: 20px 7.2%;
+		background: #253b32;
+		color: #f3eee4;
+	}
+
+	.footer-brand {
+		font-size: 9px;
+	}
+
+	.footer-brand .brand-mark {
+		width: 29px;
+		height: 29px;
+		font-size: 16px;
+	}
+
+	.footer-brand .brand-sub {
+		font-size: 7px;
+	}
+
+	.site-footer p,
+	.site-footer > a:last-child {
+		margin: 0;
+		color: #c2c2b5;
+		font-size: 9px;
+		letter-spacing: 0.1em;
+		text-decoration: none;
+	}
+
+	@media (min-width: 1500px) {
+		.hero {
+			min-height: 820px;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.site-header {
+			height: 74px;
+			padding-inline: 6%;
+		}
+
+		.site-header nav {
+			gap: 16px;
+		}
+
+		.site-header nav a:first-child {
+			display: none;
+		}
+
+		.site-header nav .nav-cta {
+			gap: 8px;
+			padding: 10px;
+			font-size: 9px;
+		}
+
+		.brand {
+			gap: 8px;
+			font-size: 9px;
+		}
+
+		.brand-mark {
+			width: 29px;
+			height: 29px;
+		}
+
+		.hero {
+			min-height: 760px;
+			grid-template-columns: 1fr;
+			align-content: start;
+			padding: 144px 7% 66px;
+		}
+
+		.hero-copy {
+			padding-top: 0;
+		}
+
+		h1 {
+			margin-top: 26px;
+			font-size: clamp(82px, 19vw, 130px);
+		}
+
+		.hero-tagline {
+			margin: 24px 0;
+			font-size: 18px;
+		}
+
+		.hero-note {
+			display: none;
+		}
+
+		.hero-art {
+			position: absolute;
+			right: 3%;
+			bottom: 63px;
+			width: 75%;
+			max-width: 410px;
+			margin: 0;
+			opacity: 0.9;
+		}
+
+		.hero-bottom {
+			right: 7%;
+			bottom: 24px;
+			left: 7%;
+		}
+
+		.section-wrap {
+			width: 86%;
+		}
+
+		.overview {
+			padding-block: 78px;
+		}
+
+		.overview-content {
+			grid-template-columns: 1fr;
+			gap: 23px;
+			margin-top: 27px;
+		}
+
+		.overview h2,
+		.highlights h2,
+		.explore h2 {
+			font-size: clamp(43px, 10vw, 64px);
+		}
+
+		.overview-copy {
+			max-width: 520px;
+		}
+
+		.overview-facts {
+			margin-top: 43px;
+		}
+
+		.overview-facts div {
+			gap: 8px;
+		}
+
+		.overview-facts strong {
+			font-size: 25px;
+		}
+
+		.overview-facts span {
+			font-size: 8px;
+		}
+
+		.highlights {
+			padding-block: 76px;
+		}
+
+		.highlights-heading {
+			display: block;
+			margin-bottom: 32px;
+		}
+
+		.highlights-heading > p {
+			margin-top: 22px;
+		}
+
+		.highlight-grid {
+			grid-template-columns: 1fr;
+			gap: 15px;
+		}
+
+		.highlight-card {
+			display: grid;
+			grid-template-columns: 43% 57%;
+		}
+
+		.card-art {
+			height: auto;
+			min-height: 195px;
+		}
+
+		.art-church {
+			width: 64%;
+			height: 47%;
+		}
+
+		.card-copy {
+			min-height: 195px;
+			padding: 21px 16px 18px;
+		}
+
+		.card-title-row h3 {
+			font-size: 19px;
+		}
+
+		.card-description {
+			font-size: 9px;
+		}
+
+		.explore {
+			padding-block: 77px;
+		}
+
+		.explore-inner {
+			grid-template-columns: 1fr;
+			gap: 0;
+			margin-top: 28px;
+		}
+
+		.explore-copy {
+			padding-top: 22px;
+		}
+
+		.explore-links {
+			margin-top: 42px;
+		}
+
+		.site-footer {
+			min-height: 80px;
+			padding-inline: 7%;
+		}
+
+		.site-footer p {
+			display: none;
+		}
+	}
+
+	@media (max-width: 390px) {
+		.site-header nav .nav-cta {
+			font-size: 8px;
+		}
+
+		.hero {
+			min-height: 700px;
+		}
+
+		.hero-art {
+			width: 84%;
+		}
+
+		.highlight-card {
+			grid-template-columns: 40% 60%;
+		}
+
+		.card-copy {
+			padding-inline: 13px;
+		}
+
+		.card-type {
+			font-size: 6px;
+		}
+
+		.card-title-row h3 {
+			font-size: 17px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+
+		:global(*),
+		:global(*::before),
+		:global(*::after) {
+			transition-duration: 0.01ms !important;
+		}
+	}
+</style>
