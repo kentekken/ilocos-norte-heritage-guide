@@ -1,35 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks';
+import { festivals } from '../data/festivals';
 
-const highlights = [
-	{
-		number: '01',
-		type: 'UNESCO WORLD HERITAGE',
-		name: 'Paoay Church',
-		description:
-			'An enduring landmark of Earthquake Baroque architecture, its massive buttresses tell a story built to last.',
-		href: '/landmarks/paoay-church/',
-		art: 'church',
-	},
-	{
-		number: '02',
-		type: 'COASTAL LANDMARK',
-		name: 'Cape Bojeador Lighthouse',
-		description:
-			'Stand above the Babuyan Channel at this 19th-century lighthouse in the windswept town of Burgos.',
-		href: '/landmarks/cape-bojeador-lighthouse/',
-		art: 'lighthouse',
-	},
-	{
-		number: '03',
-		type: 'A CELEBRATION OF ILOCANO CULTURE',
-		name: 'Pamulinawen Festival',
-		description:
-			'The province comes alive in February with music, dance, and a joyful tribute to its beloved Ilocano song.',
-		href: '/festivals/pamulinawen/',
-		art: 'festival',
-	},
-];
+const featuredLandmarks = landmarks.slice(0, 2);
+const featuredFestival = festivals[0];
 ---
 
 <Layout>
@@ -42,6 +19,9 @@ const highlights = [
 			<nav aria-label="Main navigation">
 				<a href="#overview">The province</a>
 				<a href="#highlights">Highlights</a>
+				<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+					<span aria-hidden="true">◐</span><span class="toggle-label">Theme</span>
+				</button>
 				<a class="nav-cta" href="#explore">Explore the guide <span aria-hidden="true">↗</span></a>
 			</nav>
 		</header>
@@ -123,25 +103,8 @@ const highlights = [
 						<p>From centuries-old stone to celebrations in the streets, begin with the places and traditions that make this province unforgettable.</p>
 					</div>
 					<div class="highlight-grid">
-						{highlights.map((item) => (
-							<a class="highlight-card" href={item.href}>
-								<div class:list={['card-art', `card-art-${item.art}`]} aria-hidden="true">
-									<span class="card-number">{item.number}</span>
-									{item.art === 'church' && <span class="art-church"><i></i><i></i><i></i></span>}
-									{item.art === 'lighthouse' && <span class="art-lighthouse"><i></i><i></i></span>}
-									{item.art === 'festival' && <span class="art-sunburst">✳</span>}
-									<span class="card-art-caption">ILOCOS NORTE, PH</span>
-								</div>
-								<div class="card-copy">
-									<p class="card-type">{item.type}</p>
-									<div class="card-title-row">
-										<h3>{item.name}</h3>
-										<span class="card-arrow" aria-hidden="true">↗</span>
-									</div>
-									<p class="card-description">{item.description}</p>
-								</div>
-							</a>
-						))}
+						{featuredLandmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+						{featuredFestival && <FestivalCard festival={featuredFestival} />}
 					</div>
 					<a class="all-highlights" href="/landmarks/">
 						Explore all landmarks <span aria-hidden="true">↗</span>
@@ -205,7 +168,8 @@ const highlights = [
 
 	.site-shell {
 		overflow: hidden;
-		background: #f3efe6;
+		background: var(--page-bg);
+		color: var(--page-text);
 	}
 
 	.site-header {
@@ -269,6 +233,18 @@ const highlights = [
 
 	.site-header nav a:hover {
 		opacity: 0.7;
+	}
+
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 9px 11px;
+		border: 1px solid rgb(255 255 255 / 38%);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
 	}
 
 	.site-header nav .nav-cta {
@@ -627,8 +603,8 @@ const highlights = [
 
 	.highlight-card {
 		display: block;
-		background: #f3efe6;
-		color: #263d33;
+		background: var(--page-card);
+		color: var(--page-text);
 		text-decoration: none;
 		transition: transform 180ms ease;
 	}
@@ -803,7 +779,7 @@ const highlights = [
 
 	.card-description {
 		margin-bottom: 0;
-		color: #6f6b61;
+		color: var(--page-muted);
 		font-size: 10px;
 		line-height: 1.7;
 	}
@@ -946,6 +922,14 @@ const highlights = [
 		}
 
 		.site-header nav a:first-child {
+			display: none;
+		}
+
+		.site-header nav .theme-toggle {
+			padding: 9px;
+		}
+
+		.site-header nav .theme-toggle .toggle-label {
 			display: none;
 		}
 
@@ -1160,5 +1144,31 @@ const highlights = [
 		:global(*::after) {
 			transition-duration: 0.01ms !important;
 		}
+	}
+
+	:global(html[data-theme='dark']) .site-shell {
+		background: var(--page-bg);
+		color: var(--page-text);
+	}
+
+	:global(html[data-theme='dark']) .overview-copy p,
+	:global(html[data-theme='dark']) .overview-facts span,
+	:global(html[data-theme='dark']) .explore-copy p {
+		color: var(--page-muted);
+	}
+
+	:global(html[data-theme='dark']) .overview-copy .lead {
+		color: #e2dfd3;
+	}
+
+	:global(html[data-theme='dark']) .overview-facts,
+	:global(html[data-theme='dark']) .explore-links,
+	:global(html[data-theme='dark']) .explore-links a {
+		border-color: var(--page-line);
+	}
+
+	:global(html[data-theme='dark']) .text-link,
+	:global(html[data-theme='dark']) .explore-links a {
+		color: var(--page-text);
 	}
 </style>

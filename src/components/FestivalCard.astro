@@ -1,0 +1,122 @@
+---
+import type { Festival } from '../data/festivals';
+
+interface Props {
+	festival: Festival;
+}
+
+const { festival } = Astro.props;
+---
+
+<a class="festival-card" id={festival.slug} href={`/festivals/#${festival.slug}`}>
+	<div class="festival-art" aria-hidden="true">
+		<span class="festival-symbol">✳</span>
+		<span class="festival-month">{festival.when}</span>
+		<span class="card-arrow">↗</span>
+	</div>
+	<div class="festival-copy">
+		<p class="festival-location">{festival.location} · {festival.when}</p>
+		<h3>{festival.name}</h3>
+		<p class="festival-description">{festival.description}</p>
+		<span class="card-link">Discover the festival <b aria-hidden="true">↗</b></span>
+	</div>
+</a>
+
+<style>
+	.festival-card {
+		display: block;
+		overflow: hidden;
+		background: var(--page-card);
+		color: var(--page-text);
+		text-decoration: none;
+		transition: transform 180ms ease;
+	}
+
+	.festival-card:hover {
+		transform: translateY(-4px);
+	}
+
+	.festival-art {
+		position: relative;
+		display: grid;
+		min-height: 205px;
+		place-items: center;
+		overflow: hidden;
+		background: radial-gradient(circle at 50% 48%, #d2a276 0 13%, transparent 13.5%), radial-gradient(circle at 50% 48%, transparent 0 28%, rgb(228 194 147 / 60%) 28.5% 29%, transparent 29.5%), linear-gradient(145deg, #a96446, #d19b6b 60%, #e1c49b);
+		color: #fff8ec;
+	}
+
+	.festival-symbol {
+		color: #f4dfb8;
+		font-family: Georgia, serif;
+		font-size: 88px;
+		line-height: 1;
+	}
+
+	.festival-month {
+		position: absolute;
+		bottom: 17px;
+		left: 17px;
+		font-size: 9px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.card-arrow {
+		position: absolute;
+		right: 17px;
+		bottom: 17px;
+		font-size: 16px;
+		transition: transform 180ms ease;
+	}
+
+	.festival-card:hover .card-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	.festival-copy {
+		padding: 21px;
+	}
+
+	.festival-location {
+		margin: 0 0 9px;
+		color: #9c7155;
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0 0 9px;
+		font-family: Georgia, serif;
+		font-size: 22px;
+		font-weight: 400;
+		letter-spacing: -0.025em;
+	}
+
+	.festival-description {
+		min-height: 54px;
+		margin: 0;
+		color: var(--page-muted);
+		font-size: 11px;
+		line-height: 1.7;
+	}
+
+	.card-link {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 18px;
+		padding-top: 12px;
+		border-top: 1px solid var(--page-line);
+		font-size: 10px;
+		font-weight: 700;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.festival-card,
+		.card-arrow {
+			transition: none;
+		}
+	}
+</style>

@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FestivalCard from '../../components/FestivalCard.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Section from '../../components/Section.astro';
+import { festivals } from '../../data/festivals';
+---
+
+<Layout
+	title="Festivals in Ilocos Norte | Heritage Guide"
+	description="Find Ilocos Norte’s community celebrations, cultural traditions, and local festivals."
+>
+	<PageHeader
+		title="Festivals & traditions"
+		subtitle="Meet the province through the celebrations, food, and shared traditions that bring its communities together."
+	/>
+	<main>
+		<Section number="02" eyebrow="CELEBRATE THE NORTH" title="Traditions that bring us together.">
+			<div class="festival-grid">
+				{festivals.map((festival) => <FestivalCard festival={festival} />)}
+			</div>
+		</Section>
+	</main>
+	<footer>
+		<a href="/">← Back to the guide</a>
+		<a href="/landmarks/">Explore landmarks ↗</a>
+	</footer>
+</Layout>
+
+<style>
+	.festival-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	footer {
+		display: flex;
+		justify-content: space-between;
+		padding: 26px 7.2%;
+		background: #253b32;
+		color: #f4eee3;
+		font-size: 11px;
+	}
+
+	footer a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	@media (max-width: 560px) {
+		.festival-grid {
+			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+	}
+</style>

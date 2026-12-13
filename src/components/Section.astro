@@ -1,0 +1,92 @@
+---
+interface Props {
+	id?: string;
+	number?: string;
+	eyebrow?: string;
+	title?: string;
+	tone?: 'light' | 'dark';
+}
+
+const { id, number, eyebrow, title, tone = 'light' } = Astro.props;
+---
+
+<section id={id} class:list={['content-section', `tone-${tone}`]}>
+	{(eyebrow || title) && (
+		<header class="section-heading">
+			{eyebrow && (
+				<p class="section-eyebrow">
+					{number && <span>{number}</span>}
+					{eyebrow}
+				</p>
+			)}
+			{title && <h2>{title}</h2>}
+		</header>
+	)}
+	<div class="section-content">
+		<slot />
+	</div>
+</section>
+
+<style>
+	.content-section {
+		padding: 70px max(7.2%, calc((100% - 1100px) / 2));
+	}
+
+	.tone-light {
+		background: var(--page-bg);
+		color: var(--page-text);
+	}
+
+	.tone-dark {
+		background: #253b32;
+		color: #f4eee3;
+	}
+
+	.section-heading {
+		margin: 0 auto 34px;
+		max-width: 1100px;
+	}
+
+	.section-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 0 0 18px;
+		color: #9c8060;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+	}
+
+	.section-eyebrow span {
+		color: #b37b57;
+		font-family: Georgia, serif;
+		font-size: 13px;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.tone-dark .section-eyebrow {
+		color: #c8b698;
+	}
+
+	h2 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(38px, 5vw, 62px);
+		font-weight: 400;
+		letter-spacing: -0.055em;
+		line-height: 1.03;
+	}
+
+	.section-content {
+		max-width: 1100px;
+		margin-inline: auto;
+	}
+
+	@media (max-width: 600px) {
+		.content-section {
+			padding-block: 54px;
+		}
+	}
+</style>

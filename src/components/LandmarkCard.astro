@@ -1,0 +1,148 @@
+---
+import type { Landmark } from '../data/landmarks';
+
+interface Props {
+	landmark: Landmark;
+}
+
+const { landmark } = Astro.props;
+---
+
+<a class="landmark-card" id={landmark.slug} href={`/landmarks/#${landmark.slug}`}>
+	<div class:list={['card-art', `art-${landmark.art}`]} aria-hidden="true">
+		<span class="card-location">{landmark.location}</span>
+		<span class="art-title">{landmark.name}</span>
+		<span class="card-arrow">↗</span>
+	</div>
+	<div class="card-copy">
+		<p class="card-category">{landmark.category}</p>
+		<h3>{landmark.name}</h3>
+		<p>{landmark.description}</p>
+		<span class="card-link">Explore landmark <b aria-hidden="true">↗</b></span>
+	</div>
+</a>
+
+<style>
+	.landmark-card {
+		display: block;
+		overflow: hidden;
+		background: var(--page-card);
+		color: var(--page-text);
+		text-decoration: none;
+		transition: transform 180ms ease;
+	}
+
+	.landmark-card:hover {
+		transform: translateY(-4px);
+	}
+
+	.card-art {
+		position: relative;
+		display: flex;
+		min-height: 205px;
+		align-items: end;
+		justify-content: space-between;
+		padding: 17px;
+		overflow: hidden;
+		color: #fff8ec;
+	}
+
+	.art-church {
+		background: radial-gradient(circle at 74% 27%, #e8c795 0 10%, transparent 10.5%), linear-gradient(160deg, #667866 0 45%, #8c765b 45% 65%, #baa07c 65%);
+	}
+
+	.art-lighthouse {
+		background: radial-gradient(ellipse at 32% 28%, rgb(246 221 177 / 70%), transparent 38%), linear-gradient(165deg, #879894 0 50%, #496a69 50% 67%, #c1a17b 67%);
+	}
+
+	.art-shrine {
+		background: radial-gradient(circle at 50% 35%, rgb(237 205 156 / 66%), transparent 35%), linear-gradient(150deg, #8b7965, #b88d65 55%, #6d7357);
+	}
+
+	.art-palace {
+		background: radial-gradient(ellipse at 77% 34%, #c5d0bd 0 12%, transparent 13%), linear-gradient(165deg, #768b81 0 46%, #738f84 46% 65%, #8c8063 65%);
+	}
+
+	.art-windmills {
+		background: radial-gradient(circle at 74% 25%, #e7d2a7 0 10%, transparent 10.5%), linear-gradient(165deg, #8da1a1 0 48%, #66827d 48% 65%, #c6ad85 65%);
+	}
+
+	.art-dunes {
+		background: radial-gradient(circle at 73% 23%, #e7c89a 0 10%, transparent 10.5%), linear-gradient(160deg, #8a9b96 0 42%, #c69b6b 42% 70%, #b68154 70%);
+	}
+
+	.card-location,
+	.card-arrow,
+	.art-title {
+		position: relative;
+		z-index: 1;
+	}
+
+	.card-location {
+		align-self: start;
+		font-size: 8px;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+	}
+
+	.art-title {
+		max-width: 75%;
+		font-family: Georgia, serif;
+		font-size: 18px;
+	}
+
+	.card-arrow {
+		font-size: 16px;
+		transition: transform 180ms ease;
+	}
+
+	.landmark-card:hover .card-arrow {
+		transform: translate(2px, -2px);
+	}
+
+	.card-copy {
+		padding: 21px;
+	}
+
+	.card-category {
+		margin: 0 0 9px;
+		color: #9c7155;
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0 0 9px;
+		font-family: Georgia, serif;
+		font-size: 22px;
+		font-weight: 400;
+		letter-spacing: -0.025em;
+	}
+
+	.card-copy > p:not(.card-category) {
+		min-height: 54px;
+		margin: 0;
+		color: var(--page-muted);
+		font-size: 11px;
+		line-height: 1.7;
+	}
+
+	.card-link {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 18px;
+		padding-top: 12px;
+		border-top: 1px solid var(--page-line);
+		font-size: 10px;
+		font-weight: 700;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.landmark-card,
+		.card-arrow {
+			transition: none;
+		}
+	}
+</style>
