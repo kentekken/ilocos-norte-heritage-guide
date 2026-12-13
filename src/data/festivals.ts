@@ -4,7 +4,22 @@ export interface Festival {
 	location: string;
 	when: string;
 	description: string;
+	image?: string;
+	imageAlt?: string;
+	photoCredit?: string;
+	photoSource?: string;
+	photoLicense?: string;
+	photoLicenseUrl?: string;
 }
+
+export const festivalHero = {
+	image: '/images/pamulinawen-parade.jpg',
+	imageAlt: 'Pamulinawen Festival dancers in traditional Ilocano dress during a Laoag street parade',
+	photoCredit: 'Cloverfly09',
+	photoSource: 'https://commons.wikimedia.org/wiki/File:Grade_school_folks.jpg',
+	photoLicense: 'CC BY-SA 4.0',
+	photoLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+};
 
 export const festivals: Festival[] = [
 	{
@@ -14,6 +29,12 @@ export const festivals: Festival[] = [
 		when: 'February',
 		description:
 			'A city-wide celebration of Laoag’s patron saint and Ilocano culture, with street dancing, music, and community events.',
+		image: '/images/pamulinawen-dance.jpg',
+		imageAlt: 'Dancers performing in traditional costume during the Pamulinawen Festival',
+		photoCredit: 'Cloverfly09',
+		photoSource: 'https://commons.wikimedia.org/wiki/File:Traditional_dance_during_pamulinawen.jpg',
+		photoLicense: 'CC BY-SA 4.0',
+		photoLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
 	},
 	{
 		slug: 'guling-guling-festival',

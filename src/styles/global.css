@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--color-page-bg: var(--page-bg);
+	--color-page-text: var(--page-text);
+	--color-page-muted: var(--page-muted);
+	--color-page-line: var(--page-line);
+	--color-page-card: var(--page-card);
+	--color-page-espresso: var(--page-espresso);
+	--color-page-sienna: var(--page-sienna);
+	--color-page-gold: var(--page-gold);
+}

@@ -8,27 +8,33 @@ interface Props {
 const { landmark } = Astro.props;
 ---
 
-<a class="landmark-card" id={landmark.slug} href={`/landmarks/#${landmark.slug}`}>
-	<div class:list={['card-art', `art-${landmark.art}`]} aria-hidden="true">
-		<span class="card-location">{landmark.location}</span>
-		<span class="art-title">{landmark.name}</span>
-		<span class="card-arrow">↗</span>
-	</div>
+<article class="landmark-card reveal" id={landmark.slug}>
+	<figure class="card-visual">
+		<img src={landmark.image} alt={landmark.imageAlt} width="1200" height="800" loading="lazy" decoding="async" />
+		<figcaption>
+			<a href={landmark.photoSource} target="_blank" rel="noopener noreferrer">
+				Photo: {landmark.photoCredit}
+			</a>
+			<a href={landmark.photoLicenseUrl} target="_blank" rel="noopener noreferrer">
+				{landmark.photoLicense}
+			</a>
+		</figcaption>
+	</figure>
 	<div class="card-copy">
-		<p class="card-category">{landmark.category}</p>
-		<h3>{landmark.name}</h3>
-		<p>{landmark.description}</p>
-		<span class="card-link">Explore landmark <b aria-hidden="true">↗</b></span>
+		<p class="card-category">{landmark.category} · {landmark.location}</p>
+		<h3><a href={`/landmarks/#${landmark.slug}`}>{landmark.name}</a></h3>
+		<p class="card-description">{landmark.description}</p>
+		<a class="card-link" href={`/landmarks/#${landmark.slug}`}>
+			Explore landmark <b aria-hidden="true">↗</b>
+		</a>
 	</div>
-</a>
+</article>
 
 <style>
 	.landmark-card {
-		display: block;
 		overflow: hidden;
 		background: var(--page-card);
 		color: var(--page-text);
-		text-decoration: none;
 		transition: transform 180ms ease;
 	}
 
@@ -36,68 +42,51 @@ const { landmark } = Astro.props;
 		transform: translateY(-4px);
 	}
 
-	.card-art {
+	.card-visual {
 		position: relative;
-		display: flex;
-		min-height: 205px;
-		align-items: end;
-		justify-content: space-between;
-		padding: 17px;
+		aspect-ratio: 3 / 2;
+		margin: 0;
 		overflow: hidden;
-		color: #fff8ec;
+		background: #8c6748;
 	}
 
-	.art-church {
-		background: radial-gradient(circle at 74% 27%, #e8c795 0 10%, transparent 10.5%), linear-gradient(160deg, #667866 0 45%, #8c765b 45% 65%, #baa07c 65%);
+	.card-visual::after {
+		position: absolute;
+		inset: 58% 0 0;
+		background: linear-gradient(0deg, rgb(36 24 16 / 82%), transparent);
+		content: '';
+		pointer-events: none;
 	}
 
-	.art-lighthouse {
-		background: radial-gradient(ellipse at 32% 28%, rgb(246 221 177 / 70%), transparent 38%), linear-gradient(165deg, #879894 0 50%, #496a69 50% 67%, #c1a17b 67%);
+	.card-visual img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 350ms ease;
 	}
 
-	.art-shrine {
-		background: radial-gradient(circle at 50% 35%, rgb(237 205 156 / 66%), transparent 35%), linear-gradient(150deg, #8b7965, #b88d65 55%, #6d7357);
+	.landmark-card:hover .card-visual img {
+		transform: scale(1.035);
 	}
 
-	.art-palace {
-		background: radial-gradient(ellipse at 77% 34%, #c5d0bd 0 12%, transparent 13%), linear-gradient(165deg, #768b81 0 46%, #738f84 46% 65%, #8c8063 65%);
-	}
-
-	.art-windmills {
-		background: radial-gradient(circle at 74% 25%, #e7d2a7 0 10%, transparent 10.5%), linear-gradient(165deg, #8da1a1 0 48%, #66827d 48% 65%, #c6ad85 65%);
-	}
-
-	.art-dunes {
-		background: radial-gradient(circle at 73% 23%, #e7c89a 0 10%, transparent 10.5%), linear-gradient(160deg, #8a9b96 0 42%, #c69b6b 42% 70%, #b68154 70%);
-	}
-
-	.card-location,
-	.card-arrow,
-	.art-title {
-		position: relative;
+	figcaption {
+		position: absolute;
 		z-index: 1;
-	}
-
-	.card-location {
-		align-self: start;
+		right: 12px;
+		bottom: 11px;
+		left: 12px;
+		display: flex;
+		justify-content: space-between;
+		gap: 8px;
+		color: #fff5e3;
 		font-size: 8px;
-		letter-spacing: 0.13em;
-		text-transform: uppercase;
 	}
 
-	.art-title {
-		max-width: 75%;
-		font-family: Georgia, serif;
-		font-size: 18px;
-	}
-
-	.card-arrow {
-		font-size: 16px;
-		transition: transform 180ms ease;
-	}
-
-	.landmark-card:hover .card-arrow {
-		transform: translate(2px, -2px);
+	figcaption a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: rgb(255 245 227 / 58%);
+		text-underline-offset: 2px;
 	}
 
 	.card-copy {
@@ -106,10 +95,10 @@ const { landmark } = Astro.props;
 
 	.card-category {
 		margin: 0 0 9px;
-		color: #9c7155;
+		color: var(--page-sienna);
 		font-size: 8px;
 		font-weight: 700;
-		letter-spacing: 0.14em;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 	}
 
@@ -121,7 +110,12 @@ const { landmark } = Astro.props;
 		letter-spacing: -0.025em;
 	}
 
-	.card-copy > p:not(.card-category) {
+	h3 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.card-description {
 		min-height: 54px;
 		margin: 0;
 		color: var(--page-muted);
@@ -135,13 +129,20 @@ const { landmark } = Astro.props;
 		margin-top: 18px;
 		padding-top: 12px;
 		border-top: 1px solid var(--page-line);
+		color: inherit;
 		font-size: 10px;
 		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.card-link b {
+		color: var(--page-sienna);
+		font-size: 13px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.landmark-card,
-		.card-arrow {
+		.card-visual img {
 			transition: none;
 		}
 	}

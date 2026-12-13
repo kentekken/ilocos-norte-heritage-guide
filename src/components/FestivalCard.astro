@@ -8,27 +8,42 @@ interface Props {
 const { festival } = Astro.props;
 ---
 
-<a class="festival-card" id={festival.slug} href={`/festivals/#${festival.slug}`}>
-	<div class="festival-art" aria-hidden="true">
-		<span class="festival-symbol">✳</span>
-		<span class="festival-month">{festival.when}</span>
-		<span class="card-arrow">↗</span>
-	</div>
+<article class="festival-card reveal" id={festival.slug}>
+	{festival.image ? (
+		<figure class="festival-visual">
+			<img src={festival.image} alt={festival.imageAlt ?? festival.name} width="1200" height="800" loading="lazy" decoding="async" />
+			{festival.photoCredit && festival.photoSource && festival.photoLicense && festival.photoLicenseUrl && (
+				<figcaption>
+					<a href={festival.photoSource} target="_blank" rel="noopener noreferrer">
+						Photo: {festival.photoCredit}
+					</a>
+					<a href={festival.photoLicenseUrl} target="_blank" rel="noopener noreferrer">
+						{festival.photoLicense}
+					</a>
+				</figcaption>
+			)}
+		</figure>
+	) : (
+		<div class="festival-art" aria-hidden="true">
+			<span class="festival-symbol">✳</span>
+			<span class="festival-month">{festival.when}</span>
+		</div>
+	)}
 	<div class="festival-copy">
 		<p class="festival-location">{festival.location} · {festival.when}</p>
-		<h3>{festival.name}</h3>
+		<h3><a href={`/festivals/#${festival.slug}`}>{festival.name}</a></h3>
 		<p class="festival-description">{festival.description}</p>
-		<span class="card-link">Discover the festival <b aria-hidden="true">↗</b></span>
+		<a class="card-link" href={`/festivals/#${festival.slug}`}>
+			Discover the festival <b aria-hidden="true">↗</b>
+		</a>
 	</div>
-</a>
+</article>
 
 <style>
 	.festival-card {
-		display: block;
 		overflow: hidden;
 		background: var(--page-card);
 		color: var(--page-text);
-		text-decoration: none;
 		transition: transform 180ms ease;
 	}
 
@@ -36,18 +51,68 @@ const { festival } = Astro.props;
 		transform: translateY(-4px);
 	}
 
+	.festival-visual,
 	.festival-art {
 		position: relative;
-		display: grid;
-		min-height: 205px;
-		place-items: center;
+		aspect-ratio: 3 / 2;
+		margin: 0;
 		overflow: hidden;
-		background: radial-gradient(circle at 50% 48%, #d2a276 0 13%, transparent 13.5%), radial-gradient(circle at 50% 48%, transparent 0 28%, rgb(228 194 147 / 60%) 28.5% 29%, transparent 29.5%), linear-gradient(145deg, #a96446, #d19b6b 60%, #e1c49b);
-		color: #fff8ec;
+	}
+
+	.festival-visual {
+		background: var(--page-espresso);
+	}
+
+	.festival-visual::after {
+		position: absolute;
+		inset: 58% 0 0;
+		background: linear-gradient(0deg, rgb(36 24 16 / 82%), transparent);
+		content: '';
+		pointer-events: none;
+	}
+
+	.festival-visual img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 350ms ease;
+	}
+
+	.festival-card:hover .festival-visual img {
+		transform: scale(1.035);
+	}
+
+	.festival-visual figcaption {
+		position: absolute;
+		z-index: 1;
+		right: 12px;
+		bottom: 11px;
+		left: 12px;
+		display: flex;
+		justify-content: space-between;
+		gap: 8px;
+		color: #fff5e3;
+		font-size: 8px;
+	}
+
+	.festival-visual figcaption a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: rgb(255 245 227 / 58%);
+		text-underline-offset: 2px;
+	}
+
+	.festival-art {
+		display: grid;
+		place-items: center;
+		background:
+			radial-gradient(circle at 50% 48%, #c8893f 0 13%, transparent 13.5%),
+			radial-gradient(circle at 50% 48%, transparent 0 28%, rgb(255 230 180 / 54%) 28.5% 29%, transparent 29.5%),
+			linear-gradient(145deg, #713c29, #a95531 60%, #c9904d);
+		color: #fff0d6;
 	}
 
 	.festival-symbol {
-		color: #f4dfb8;
 		font-family: Georgia, serif;
 		font-size: 88px;
 		line-height: 1;
@@ -62,28 +127,16 @@ const { festival } = Astro.props;
 		text-transform: uppercase;
 	}
 
-	.card-arrow {
-		position: absolute;
-		right: 17px;
-		bottom: 17px;
-		font-size: 16px;
-		transition: transform 180ms ease;
-	}
-
-	.festival-card:hover .card-arrow {
-		transform: translate(2px, -2px);
-	}
-
 	.festival-copy {
 		padding: 21px;
 	}
 
 	.festival-location {
 		margin: 0 0 9px;
-		color: #9c7155;
+		color: var(--page-sienna);
 		font-size: 8px;
 		font-weight: 700;
-		letter-spacing: 0.14em;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 	}
 
@@ -93,6 +146,11 @@ const { festival } = Astro.props;
 		font-size: 22px;
 		font-weight: 400;
 		letter-spacing: -0.025em;
+	}
+
+	h3 a {
+		color: inherit;
+		text-decoration: none;
 	}
 
 	.festival-description {
@@ -109,13 +167,20 @@ const { festival } = Astro.props;
 		margin-top: 18px;
 		padding-top: 12px;
 		border-top: 1px solid var(--page-line);
+		color: inherit;
 		font-size: 10px;
 		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.card-link b {
+		color: var(--page-sienna);
+		font-size: 13px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.festival-card,
-		.card-arrow {
+		.festival-visual img {
 			transition: none;
 		}
 	}

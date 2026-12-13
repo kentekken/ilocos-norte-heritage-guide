@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout
+	title="Message received | Laoag & Paoay Heritage Guide"
+	description="Your message to the Laoag and Paoay heritage guide has been received."
+>
+	<PageHeader
+		title="Thank you"
+		subtitle="Your message has been sent to the guide team."
+	/>
+	<main id="main-content">
+		<Section number="01" eyebrow="MESSAGE SENT" title="We appreciate your note.">
+			<p>Your inquiry or suggestion helps us keep this guide useful. Please allow time for a reply.</p>
+			<a class="return-link" href="/visit/">Back to the visitor guide</a>
+		</Section>
+	</main>
+</BaseLayout>
+
+<style>
+	#main-content p {
+		max-width: 640px;
+		color: var(--page-muted);
+		line-height: 1.7;
+	}
+
+	.return-link {
+		display: inline-block;
+		margin-top: 12px;
+		color: var(--page-sienna);
+		font-weight: 700;
+		text-underline-offset: 4px;
+	}
+
+	:global(html[data-theme='dark']) .return-link {
+		color: var(--page-gold);
+	}
+</style>

@@ -1,31 +1,36 @@
 ---
-interface Props {
-	action: string;
-}
-
-const { action } = Astro.props;
 ---
 
-<form class="contact-form" action={action} method="post">
+<form class="contact-form" id="contact-form" action="/api/contact" method="post">
 	<div class="form-intro">
-		<p class="form-eyebrow">GET IN TOUCH</p>
-		<h2>Have a story<br />to share?</h2>
-		<p>Send a note, ask a question, or tell us what we should add to the guide.</p>
+		<p class="form-eyebrow">TOURISM INQUIRY &amp; FEEDBACK</p>
+		<h2>Help us make<br />the guide better.</h2>
+		<p>Share a question or suggest an update to this guide.</p>
 	</div>
 	<div class="form-fields">
 		<label>
 			<span>Your name</span>
-			<input name="name" autocomplete="name" required />
+			<input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required />
 		</label>
 		<label>
 			<span>Email address</span>
-			<input name="email" type="email" autocomplete="email" required />
+			<input name="email" type="email" autocomplete="email" maxlength="254" required />
 		</label>
 		<label class="message-field">
 			<span>Your message</span>
-			<textarea name="message" rows="4" required></textarea>
+			<textarea name="message" rows="4" maxlength="2000" required></textarea>
 		</label>
-		<button type="submit">Send your message <span aria-hidden="true">↗</span></button>
+		<div class="form-trap" aria-hidden="true">
+			<label for="company">Leave this field empty</label>
+			<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+		</div>
+		<p class="form-notice" id="contact-form-notice" role="status">
+			Please do not include passwords, financial details, or other sensitive information.
+		</p>
+		<button type="submit" aria-describedby="contact-form-notice">
+			Send your message
+			<span aria-hidden="true">↗</span>
+		</button>
 	</div>
 </form>
 
@@ -35,13 +40,13 @@ const { action } = Astro.props;
 		grid-template-columns: 0.85fr 1fr;
 		gap: 10%;
 		padding: clamp(26px, 5vw, 56px);
-		background: #253b32;
+		background: var(--page-espresso);
 		color: #f4eee3;
 	}
 
 	.form-eyebrow {
 		margin: 0 0 18px;
-		color: #d7bc91;
+		color: var(--page-gold);
 		font-size: 9px;
 		font-weight: 700;
 		letter-spacing: 0.18em;
@@ -58,7 +63,7 @@ const { action } = Astro.props;
 
 	.form-intro > p:last-child {
 		max-width: 300px;
-		color: #c4c6b8;
+		color: #f0dfc3;
 		font-size: 12px;
 		line-height: 1.8;
 	}
@@ -72,7 +77,7 @@ const { action } = Astro.props;
 	label {
 		display: grid;
 		gap: 8px;
-		color: #d9d4c8;
+		color: #f0dfc3;
 		font-size: 10px;
 	}
 
@@ -89,12 +94,30 @@ const { action } = Astro.props;
 
 	input:focus,
 	textarea:focus {
-		outline: 2px solid #d6a77c;
+		outline: 2px solid var(--page-gold);
 		outline-offset: 2px;
 	}
 
 	.message-field {
 		grid-column: 1 / -1;
+	}
+
+	.form-notice {
+		grid-column: 1 / -1;
+		margin: 0;
+		color: #f0dfc3;
+		font-size: 10px;
+		line-height: 1.6;
+	}
+
+	.form-trap {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		clip-path: inset(50%);
 	}
 
 	textarea {
@@ -110,11 +133,20 @@ const { action } = Astro.props;
 		min-width: 190px;
 		padding: 14px 16px;
 		border: 0;
-		background: #e5c7a2;
-		color: #263d33;
+		background: var(--page-gold);
+		color: var(--page-espresso);
 		font-size: 10px;
 		font-weight: 700;
 		cursor: pointer;
+	}
+
+	button:hover {
+		filter: brightness(1.08);
+	}
+
+	button:focus-visible {
+		outline: 2px solid #fff8ec;
+		outline-offset: 3px;
 	}
 
 	@media (max-width: 650px) {

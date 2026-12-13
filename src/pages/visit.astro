@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { arrivalOptions, planningTips, tourismDeskNotice } from '../data/visitor';
+import { homeHeroPhoto } from '../data/landmarks';
+---
+
+<BaseLayout
+	title="Plan a Visit | Laoag & Paoay, Ilocos Norte"
+	description="Practical, carefully qualified travel information for visiting Laoag and Paoay, Ilocos Norte."
+>
+	<PageHeader
+		title="Plan a visit"
+		subtitle="Use these starting points to plan your trip, then confirm schedules and local conditions before you go."
+		image={homeHeroPhoto.image}
+		imageAlt={homeHeroPhoto.imageAlt}
+		photoCredit={homeHeroPhoto.photoCredit}
+		photoSource={homeHeroPhoto.photoSource}
+		photoLicense={homeHeroPhoto.photoLicense}
+		photoLicenseUrl={homeHeroPhoto.photoLicenseUrl}
+	/>
+	<main id="main-content">
+		<Section number="01" eyebrow="GETTING HERE" title="Choose your route north.">
+			<p class="section-intro">
+				Availability, timetables, fares, and onward transport can change. Confirm all details with
+				the carrier or local operator for your travel dates.
+			</p>
+			<div class="travel-grid grid gap-5 md:grid-cols-2">
+				{arrivalOptions.map((option, index) => (
+					<article class="travel-card rounded-md bg-page-card p-6 text-page-text">
+						<p class="travel-number">{String(index + 1).padStart(2, '0')}</p>
+						<h3>{option.title}</h3>
+						<p>{option.detail}</p>
+					</article>
+				))}
+			</div>
+		</Section>
+
+		<Section
+			number="02"
+			eyebrow="PLAN AHEAD"
+			title="Make room for local conditions."
+			tone="dark"
+		>
+			<div class="planning-grid grid gap-5 md:grid-cols-2">
+				{planningTips.map((tip) => (
+					<article class="planning-card rounded-md bg-page-card p-6 text-page-text">
+						<h3>{tip.title}</h3>
+						<p>{tip.detail}</p>
+					</article>
+				))}
+			</div>
+			<p class="forecast-note">
+				Check current forecasts and advisories from
+				<a href="https://bagong.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA</a>
+				before traveling.
+			</p>
+			<aside class="tourism-desk" aria-labelledby="tourism-desk-title">
+				<p class="desk-kicker">LOCAL TOURISM OFFICE</p>
+				<h3 id="tourism-desk-title">{tourismDeskNotice.name}</h3>
+				<p><strong>Public hours:</strong> {tourismDeskNotice.hours}</p>
+				<p>{tourismDeskNotice.detail}</p>
+			</aside>
+		</Section>
+
+		<Section number="03" eyebrow="GET IN TOUCH" title="Questions or corrections?">
+			<ContactForm />
+		</Section>
+	</main>
+</BaseLayout>
+
+<style>
+	.section-intro {
+		max-width: 720px;
+		margin: -10px 0 24px;
+		color: var(--page-muted);
+		font-size: 13px;
+		line-height: 1.7;
+	}
+
+	.travel-card,
+	.planning-card {
+		border: 1px solid var(--page-line);
+	}
+
+	.travel-number,
+	.desk-kicker {
+		margin: 0 0 14px;
+		color: var(--page-sienna);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	.travel-card h3,
+	.planning-card h3,
+	.tourism-desk h3 {
+		margin: 0 0 10px;
+		font-family: Georgia, serif;
+		font-size: 22px;
+		font-weight: 400;
+	}
+
+	.travel-card > p:last-child,
+	.planning-card > p,
+	.tourism-desk > p:not(.desk-kicker) {
+		margin: 0 0 10px;
+		color: var(--page-muted);
+		font-size: 12px;
+		line-height: 1.7;
+	}
+
+	.tourism-desk > p:last-child {
+		margin-bottom: 0;
+	}
+
+	.tourism-desk {
+		margin-top: 24px;
+		padding: 24px;
+		border: 1px solid var(--page-line);
+	}
+
+	.tourism-desk h3 {
+		color: var(--page-text);
+	}
+
+	.tourism-desk strong {
+		color: var(--page-text);
+	}
+
+	.forecast-note {
+		margin: 20px 0 0;
+		color: #f0dfc3;
+		font-size: 12px;
+		line-height: 1.7;
+	}
+
+	.forecast-note a {
+		color: #fff5e3;
+		text-underline-offset: 3px;
+	}
+
+	:global(html[data-theme='dark']) .travel-number,
+	:global(html[data-theme='dark']) .desk-kicker {
+		color: var(--page-gold);
+	}
+
+	@media (max-width: 600px) {
+		.tourism-desk {
+			padding: 18px;
+		}
+	}
+</style>
