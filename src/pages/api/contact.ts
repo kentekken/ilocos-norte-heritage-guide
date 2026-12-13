@@ -27,8 +27,11 @@ function escapeHtml(value: string): string {
 }
 
 export async function POST({ request }: { request: Request }): Promise<Response> {
-	const contentType = request.headers.get('content-type')?.split(';')[0].trim();
-	if (contentType !== 'application/x-www-form-urlencoded') {
+	const contentType = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+	if (
+		contentType !== 'application/x-www-form-urlencoded' &&
+		contentType !== 'multipart/form-data'
+	) {
 		return reject(request, 'unsupported content type');
 	}
 
@@ -37,19 +40,37 @@ export async function POST({ request }: { request: Request }): Promise<Response>
 		return reject(request, 'request body exceeds size limit');
 	}
 
-	const body = await request.text();
-	if (new TextEncoder().encode(body).byteLength > MAX_BODY_BYTES) {
-		return reject(request, 'request body exceeds size limit');
+	let fields: FormData;
+	try {
+		fields = await request.formData();
+	} catch {
+		return reject(request, 'malformed form data');
 	}
 
-	const fields = new URLSearchParams(body);
-	if (fields.get('website')?.trim()) {
+	let fieldBytes = 0;
+	for (const [key, value] of fields.entries()) {
+		if (typeof value !== 'string') {
+			return reject(request, 'file uploads are not accepted');
+		}
+		fieldBytes += new TextEncoder().encode(key).byteLength;
+		fieldBytes += new TextEncoder().encode(value).byteLength;
+		if (fieldBytes > MAX_BODY_BYTES) {
+			return reject(request, 'form fields exceed size limit');
+		}
+	}
+
+	const getTextField = (name: string): string => {
+		const value = fields.get(name);
+		return typeof value === 'string' ? value.trim() : '';
+	};
+
+	if (getTextField('website')) {
 		return redirectTo(request, '/thanks/');
 	}
 
-	const name = fields.get('name')?.trim() ?? '';
-	const email = fields.get('email')?.trim() ?? '';
-	const message = fields.get('message')?.trim() ?? '';
+	const name = getTextField('name');
+	const email = getTextField('email');
+	const message = getTextField('message');
 
 	if (
 		!name ||
