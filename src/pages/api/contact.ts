@@ -1,4 +1,4 @@
-import { getSecret } from 'astro:env/server';
+import { CONTACT_TO_EMAIL, RESEND_API_KEY } from 'astro:env/server';
 import { Resend } from 'resend';
 
 export const prerender = false;
@@ -38,7 +38,7 @@ export async function POST({ request }: { request: Request }): Promise<Response>
 	}
 
 	const fields = new URLSearchParams(body);
-	if (fields.get('company')?.trim()) {
+	if (fields.get('website')?.trim()) {
 		return redirectTo(request, '/thanks/');
 	}
 
@@ -47,8 +47,8 @@ export async function POST({ request }: { request: Request }): Promise<Response>
 	const message = fields.get('message')?.trim() ?? '';
 
 	if (
-		name.length < 2 ||
-		name.length > 80 ||
+		!name ||
+		name.length > 100 ||
 		email.length > 254 ||
 		!EMAIL_PATTERN.test(email) ||
 		message.length === 0 ||
@@ -57,21 +57,16 @@ export async function POST({ request }: { request: Request }): Promise<Response>
 		return redirectTo(request, '/error/');
 	}
 
-	const apiKey = getSecret('RESEND_API_KEY');
-	const recipient = getSecret('CONTACT_TO_EMAIL');
-	const sender = getSecret('CONTACT_FROM_EMAIL');
-	if (!apiKey || !recipient || !sender) {
-		console.error(
-			'Contact email is not configured. Set RESEND_API_KEY, CONTACT_TO_EMAIL, and CONTACT_FROM_EMAIL.',
-		);
+	if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
+		console.error('Missing RESEND_API_KEY or CONTACT_TO_EMAIL.');
 		return redirectTo(request, '/error/');
 	}
 
 	try {
-		const resend = new Resend(apiKey);
+		const resend = new Resend(RESEND_API_KEY);
 		const { data, error } = await resend.emails.send({
-			from: sender,
-			to: [recipient],
+			from: 'Laoag & Paoay Heritage Guide <onboarding@resend.dev>',
+			to: CONTACT_TO_EMAIL,
 			replyTo: email,
 			subject: 'New Laoag & Paoay guide inquiry',
 			text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,

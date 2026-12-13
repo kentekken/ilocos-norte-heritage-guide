@@ -1,41 +1,187 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Section from '../components/Section.astro';
 ---
 
 <BaseLayout
 	title="Message received | Laoag & Paoay Heritage Guide"
 	description="Your message to the Laoag and Paoay heritage guide has been received."
 >
-	<PageHeader
-		title="Thank you"
-		subtitle="Your message has been sent to the guide team."
-	/>
 	<main id="main-content">
-		<Section number="01" eyebrow="MESSAGE SENT" title="We appreciate your note.">
-			<p>Your inquiry or suggestion helps us keep this guide useful. Please allow time for a reply.</p>
-			<a class="return-link" href="/visit/">Back to the visitor guide</a>
-		</Section>
+		<section class="confirmation">
+			<div class="confirmation-card reveal">
+				<div class="success-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none">
+						<path d="m5 12.5 4.5 4.5L19 7" />
+					</svg>
+				</div>
+				<p class="eyebrow">MESSAGE RECEIVED</p>
+				<h1>Thank you<span>.</span></h1>
+				<p class="confirmation-copy">
+					Your message has been sent to the guide team. We appreciate you helping us make this guide
+					better.
+				</p>
+				<div class="confirmation-actions">
+					<a class="primary-link" href="/visit/">Back to the visitor guide <span aria-hidden="true">→</span></a>
+					<a class="secondary-link" href="/">Explore Laoag &amp; Paoay</a>
+				</div>
+				<p class="signature">LAOAG &amp; PAOAY <span>·</span> ILOCOS NORTE</p>
+			</div>
+		</section>
 	</main>
 </BaseLayout>
 
 <style>
-	#main-content p {
-		max-width: 640px;
-		color: var(--page-muted);
-		line-height: 1.7;
+	.confirmation {
+		display: grid;
+		min-height: min(680px, calc(100svh - 90px));
+		place-items: center;
+		padding: 64px 7.2%;
+		background:
+			radial-gradient(ellipse at 50% 0%, rgb(195 151 66 / 12%), transparent 58%),
+			var(--page-bg);
 	}
 
-	.return-link {
-		display: inline-block;
-		margin-top: 12px;
+	.confirmation-card {
+		width: min(100%, 700px);
+		padding: clamp(32px, 7vw, 72px);
+		border: 1px solid var(--page-line);
+		background: var(--page-card);
+		color: var(--page-text);
+		text-align: center;
+		box-shadow: 0 22px 65px rgb(52 34 25 / 8%);
+	}
+
+	.success-mark {
+		display: grid;
+		width: 62px;
+		height: 62px;
+		margin: 0 auto 28px;
+		place-items: center;
+		border: 1px solid var(--page-gold);
+		border-radius: 50%;
 		color: var(--page-sienna);
+	}
+
+	.success-mark svg {
+		width: 27px;
+		height: 27px;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.8;
+	}
+
+	.eyebrow,
+	.signature {
+		color: var(--page-sienna);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+	}
+
+	.eyebrow {
+		margin: 0 0 17px;
+	}
+
+	h1 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(56px, 10vw, 94px);
+		font-weight: 400;
+		letter-spacing: -0.07em;
+		line-height: 0.98;
+	}
+
+	h1 span {
+		color: var(--page-sienna);
+	}
+
+	.confirmation-copy {
+		max-width: 440px;
+		margin: 22px auto 0;
+		color: var(--page-muted);
+		font-size: 15px;
+		line-height: 1.8;
+	}
+
+	.confirmation-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 18px 26px;
+		margin-top: 32px;
+	}
+
+	.primary-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 22px;
+		padding: 15px 19px;
+		background: var(--page-espresso);
+		color: #f4eee3;
+		font-size: 12px;
+		font-weight: 700;
+		text-decoration: none;
+		transition: background-color 160ms ease, transform 160ms ease;
+	}
+
+	.primary-link:hover {
+		transform: translateY(-2px);
+		background: var(--page-sienna);
+	}
+
+	.secondary-link {
+		color: var(--page-text);
+		font-size: 12px;
 		font-weight: 700;
 		text-underline-offset: 4px;
 	}
 
-	:global(html[data-theme='dark']) .return-link {
+	.signature {
+		margin: 42px 0 0;
+		font-size: 8px;
+	}
+
+	.signature span {
+		padding-inline: 5px;
 		color: var(--page-gold);
+	}
+
+	:global(html[data-theme='dark']) .success-mark,
+	:global(html[data-theme='dark']) .eyebrow,
+	:global(html[data-theme='dark']) h1 span,
+	:global(html[data-theme='dark']) .signature {
+		color: var(--page-gold);
+	}
+
+	:global(html[data-theme='dark']) .confirmation-card {
+		box-shadow: 0 22px 65px rgb(0 0 0 / 18%);
+	}
+
+	.primary-link:focus-visible,
+	.secondary-link:focus-visible {
+		outline: 2px solid var(--page-sienna);
+		outline-offset: 4px;
+	}
+
+	@media (max-width: 480px) {
+		.confirmation {
+			padding: 38px 5%;
+		}
+
+		.confirmation-card {
+			padding-inline: 24px;
+		}
+
+		.confirmation-actions {
+			align-items: stretch;
+			flex-direction: column;
+			gap: 18px;
+		}
+
+		.primary-link {
+			justify-content: space-between;
+		}
 	}
 </style>
